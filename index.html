@@ -1,0 +1,982 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description" content="Ignitia Digital — Bold vision into iconic brand experiences driven by innovation, automation, and powerful digital presence." />
+  <title>Ignitia Digital</title>
+
+  <!-- ① Preconnect for Google Fonts (faster font load) -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link rel="icon" type="image/x-icon" href="ignitia-favicon-bgr.png">
+
+  <!-- ② Google Fonts — single consolidated request -->
+  <link
+    href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,100..900&family=Manrope:wght@200..800&family=Rubik:wght@300..900&display=swap"
+    rel="stylesheet"
+  />
+
+  <!-- ③ Your stylesheet -->
+  <link rel="stylesheet" href="style.css" />
+
+  <script type="importmap">
+  {
+    "imports": {
+      "three":         "https://unpkg.com/three@0.165.0/build/three.module.js",
+      "gsap":          "https://cdn.jsdelivr.net/npm/gsap@3.14.1/dist/gsap.min.js",
+      "ScrollTrigger": "https://cdn.jsdelivr.net/npm/gsap@3.14.1/dist/ScrollTrigger.min.js"
+    }
+  }
+  </script>
+ <script>
+  // Nuke pin spacers before any script runs — catches bfcache restores
+  if ('scrollRestoration' in history) history.scrollRestoration = 'manual';
+  window.scrollTo(0, 0);
+  document.querySelectorAll('.pin-spacer').forEach(s => {
+    const c = s.firstElementChild;
+    if (c) s.parentNode.insertBefore(c, s);
+    s.parentNode.removeChild(s);
+  });
+</script>
+</head>
+
+<body class="loader-active">
+  
+  <!-- ======================================================
+       LOADER HTML — sits on top of everything (z-index 9999)
+       ====================================================== -->
+  <div class="main-loader-preloader">
+    <div class="main-loader-intro-title">
+      <h1>Ignitia Digital</h1>
+    </div>
+    <div class="main-loader-outro-title">
+      <h1>D</h1>
+    </div>
+  </div>
+
+  <div class="main-loader-split-overlay">
+    <div class="main-loader-intro-title">
+      <h1>Ignitia Digital</h1>
+    </div>
+    <div class="main-loader-outro-title">
+      <h1>D</h1>
+    </div>
+  </div>
+
+  <div class="main-loader-tags-overlay">
+    <div class="main-loader-tag main-loader-tag-1"><p>Marketing</p></div>
+    <div class="main-loader-tag main-loader-tag-2"><p>Development</p></div>
+    <div class="main-loader-tag main-loader-tag-3"><p>AI-Automation</p></div>
+  </div>
+
+  <!-- ===== NAVIGATION ===== -->
+  <nav class="ignitia-hero-section-nav-section" role="navigation" aria-label="Main navigation">
+    <div class="ignitia-hero-section-nav-logo">
+      <a href="index.html" class="ignitia-hero-section-nav-link"><img class="logo-img" src="WhatsApp Image 2026-03-14 at 4.36.33 PM-fotor-bg-remover-20260314163949.png" alt=""></a>
+    </div>
+    <div class="ignitia-hero-section-nav-toggler">
+      <p class="ignitia-hero-section-nav-ham" role="button" aria-label="Open menu" tabindex="0">Menu</p>
+    </div>
+  </nav>
+
+  <div class="ignitia-hero-section-nav-overlay" aria-hidden="true">
+    <canvas class="ignitia-hero-section-nav-canvas"></canvas>
+    <div class="ignitia-hero-section-nav-links">
+      <div class="ignitia-hero-section-nav-item"><a href="index.html" class="ignitia-hero-section-nav-item-link">Home</a></div>
+      <div class="ignitia-hero-section-nav-item"><a href="contact.html" class="ignitia-hero-section-nav-item-link">Contact</a></div>
+      <div class="ignitia-hero-section-nav-item"><a href="#services" class="ignitia-hero-section-nav-item-link">Services</a></div>
+      <div class="ignitia-hero-section-nav-item"><a href="#AABOUT" class="ignitia-hero-section-nav-item-link">About</a></div>
+      <div class="ignitia-hero-section-nav-item"><a href="#works" class="ignitia-hero-section-nav-item-link">Works</a></div>
+      
+    </div>
+  </div>
+
+  <!-- ===== HERO SECTION ===== -->
+  <div class="cursor" aria-hidden="true"></div>
+ 
+  
+   <div class="spiral-hero-pin-wrap">
+    <section class="spiral-hero-section">
+
+      <!-- Bottom-right socials -->
+      <div class="spiral-hero-corner spiral-hero-corner-right">
+        <div class="spiral-hero-socials" style="align-items:flex-end;">
+
+          <div class="spiral-hero-social-item">
+            <a class="spiral-hero-social-link" href="https://www.instagram.com/ignitia_digital?igsh=a245Mmg1enh2eTNm" data-text="Instagram">Instagram</a>
+            <div class="spiral-hero-folder-popup">
+              <div class="spiral-hero-folder-tab"></div>
+              <div class="spiral-hero-folder-header">
+                <div class="spiral-hero-folder-header-left">
+                  <div class="spiral-hero-folder-logo" style="background:linear-gradient(135deg,#833ab4,#fd1d1d,#fcb045);">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="2" width="20" height="20" rx="5"/><circle cx="12" cy="12" r="5"/><circle cx="17.5" cy="6.5" r="1" fill="#fff" stroke="none"/></svg>
+                  </div>
+                  <div class="spiral-hero-folder-meta"><span class="spiral-hero-folder-name">Instagram</span><span class="spiral-hero-folder-handle">@ignitia_digital</span></div>
+                </div>
+                <div class="spiral-hero-folder-count"><strong>2.4k</strong>followers</div>
+              </div>
+              <div class="spiral-hero-folder-grid">
+                <div class="spiral-hero-folder-grid-item"><img src="https://cdn.dribbble.com/userupload/23810728/file/original-3cc0e38ea740c321f2f72de22fd405e2.jpg?format=webp&resize=400x300&vertical=center" alt=""></div>
+                <div class="spiral-hero-folder-grid-item"><img src="https://cdn.dribbble.com/userupload/45113364/file/3b2f367945ba47d8f82735232ec6d498.jpg?crop=247x0-1747x1125&format=webp&resize=400x300&vertical=center" alt=""></div>
+                <div class="spiral-hero-folder-grid-item"><img src="https://cdn.dribbble.com/userupload/43129023/file/original-2e0dbb20d5eeea2da25bb7665ccca066.jpg?resize=1504x846&vertical=center" alt=""></div>
+                <div class="spiral-hero-folder-grid-item"><img src="https://cdn.dribbble.com/userupload/44113325/file/original-8811dae41c868cb2557c18f2c52d91e0.jpg?resize=1504x774&vertical=center" alt=""></div>
+                <div class="spiral-hero-folder-grid-item"><img src="https://cdn.dribbble.com/userupload/44054036/file/original-0ce3eae74ce9c0e453b74d306773f44a.png?resize=1504x913&vertical=center" alt=""></div>
+                <div class="spiral-hero-folder-grid-item"><img src="https://cdn.dribbble.com/userupload/42627752/file/original-03c30e4e52b6a713b1cf4a05d3b5eee7.jpg?crop=0x0-1600x1200&format=webp&resize=400x300&vertical=center" alt=""></div>
+              </div>
+              <div class="spiral-hero-folder-footer"><span class="spiral-hero-folder-footer-label">View profile</span><span class="spiral-hero-folder-footer-arrow">→</span></div>
+            </div>
+          </div>
+               
+           <div class="spiral-hero-social-item">
+            <a class="spiral-hero-social-link" href="https://www.linkedin.com/company/ignitia_digital/" data-text="LinkedIn">LinkedIn</a>
+            <div class="spiral-hero-folder-popup">
+              <div class="spiral-hero-folder-tab"></div>
+              <div class="spiral-hero-folder-header">
+                <div class="spiral-hero-folder-header-left">
+                  <div class="spiral-hero-folder-logo" style="background:#0a66c2;">
+                    <svg viewBox="0 0 24 24" fill="#fff" width="14" height="14"><path d="M20.447 20.452h-3.554v-5.569c0-1.328-.027-3.037-1.852-3.037-1.853 0-2.136 1.445-2.136 2.939v5.667H9.351V9h3.414v1.561h.046c.477-.9 1.637-1.85 3.37-1.85 3.601 0 4.267 2.37 4.267 5.455v6.286zM5.337 7.433a2.062 2.062 0 01-2.063-2.065 2.064 2.064 0 112.063 2.065zm1.782 13.019H3.555V9h3.564v11.452zM22.225 0H1.771C.792 0 0 .774 0 1.729v20.542C0 23.227.792 24 1.771 24h20.451C23.2 24 24 23.227 24 22.271V1.729C24 .774 23.2 0 22.222 0h.003z"/></svg>
+                  </div>
+                  <div class="spiral-hero-folder-meta"><span class="spiral-hero-folder-name">LinkedIn</span><span class="spiral-hero-folder-handle">Ignitia Digital</span></div>
+                </div>
+                <div class="spiral-hero-folder-count"><strong>2.1k</strong>followers</div>
+              </div>
+              <div class="spiral-hero-folder-grid">
+                <div class="spiral-hero-folder-grid-item"><img src="https://cdn.dribbble.com/userupload/46516750/file/abaf8f2e3570b011203d337d4299a15a.png?format=webp&resize=400x300&vertical=center" alt=""></div>
+                <div class="spiral-hero-folder-grid-item"><img src="https://cdn.dribbble.com/userupload/31685195/file/original-7661b7bd9a5e1af44cd4a5c2328eea92.png?format=webp&resize=400x300&vertical=center" alt=""></div>
+                <div class="spiral-hero-folder-grid-item"><img src="https://cdn.dribbble.com/userupload/41427552/file/original-6b4fa2bdfd6fb5df1f9805f2b996d6e6.jpg?format=webp&resize=400x300&vertical=center" alt=""></div>
+                <div class="spiral-hero-folder-grid-item"><img src="https://cdn.dribbble.com/userupload/29116318/file/original-91f0def666275cf4d9c040ff211757c8.png?format=webp&resize=400x300&vertical=center" alt=""></div>
+                <div class="spiral-hero-folder-grid-item"><img src="https://cdn.dribbble.com/userupload/10465878/file/original-6fb8dcf96c5c5e809e975e161fa51d58.png?format=webp&resize=400x300&vertical=center" alt=""></div>
+                <div class="spiral-hero-folder-grid-item"><img src="https://cdn.dribbble.com/userupload/11384309/file/original-349551980e24261de15fc51131eac6b6.png?format=webp&resize=400x300&vertical=center" alt=""></div>
+              </div>
+              <div class="spiral-hero-folder-footer"><span class="spiral-hero-folder-footer-label">View profile</span><span class="spiral-hero-folder-footer-arrow">→</span></div>
+            </div>
+          </div>
+
+
+          <div class="spiral-hero-social-item">
+            <a class="spiral-hero-social-link" href="https://www.facebook.com/profile.php?id=61582486065123" data-text="Meta">Meta</a>
+            <div class="spiral-hero-folder-popup">
+              <div class="spiral-hero-folder-tab"></div>
+              <div class="spiral-hero-folder-header">
+                <div class="spiral-hero-folder-header-left">
+                  <div class="spiral-hero-folder-logo" style="background:#ffffff;border:1px solid #f8fbff;">
+<svg id="Layer_1" data-name="Layer 1" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" viewBox="0 0 287.56 191"><defs><style>.cls-1{fill:#0081fb;}.cls-2{fill:url(#linear-gradient);}.cls-3{fill:url(#linear-gradient-2);}</style><linearGradient id="linear-gradient" x1="62.34" y1="101.45" x2="260.34" y2="91.45" gradientTransform="matrix(1, 0, 0, -1, 0, 192)" gradientUnits="userSpaceOnUse"><stop offset="0" stop-color="#0064e1"/><stop offset="0.4" stop-color="#0064e1"/><stop offset="0.83" stop-color="#0073ee"/><stop offset="1" stop-color="#0082fb"/></linearGradient><linearGradient id="linear-gradient-2" x1="41.42" y1="53" x2="41.42" y2="126" gradientTransform="matrix(1, 0, 0, -1, 0, 192)" gradientUnits="userSpaceOnUse"><stop offset="0" stop-color="#0082fb"/><stop offset="1" stop-color="#0064e0"/></linearGradient></defs><title>facebook-meta</title><path class="cls-1" d="M31.06,126c0,11,2.41,19.41,5.56,24.51A19,19,0,0,0,53.19,160c8.1,0,15.51-2,29.79-21.76,11.44-15.83,24.92-38,34-52l15.36-23.6c10.67-16.39,23-34.61,37.18-47C181.07,5.6,193.54,0,206.09,0c21.07,0,41.14,12.21,56.5,35.11,16.81,25.08,25,56.67,25,89.27,0,19.38-3.82,33.62-10.32,44.87C271,180.13,258.72,191,238.13,191V160c17.63,0,22-16.2,22-34.74,0-26.42-6.16-55.74-19.73-76.69-9.63-14.86-22.11-23.94-35.84-23.94-14.85,0-26.8,11.2-40.23,31.17-7.14,10.61-14.47,23.54-22.7,38.13l-9.06,16c-18.2,32.27-22.81,39.62-31.91,51.75C84.74,183,71.12,191,53.19,191c-21.27,0-34.72-9.21-43-23.09C3.34,156.6,0,141.76,0,124.85Z"/><path class="cls-2" d="M24.49,37.3C38.73,15.35,59.28,0,82.85,0c13.65,0,27.22,4,41.39,15.61,15.5,12.65,32,33.48,52.63,67.81l7.39,12.32c17.84,29.72,28,45,33.93,52.22,7.64,9.26,13,12,19.94,12,17.63,0,22-16.2,22-34.74l27.4-.86c0,19.38-3.82,33.62-10.32,44.87C271,180.13,258.72,191,238.13,191c-12.8,0-24.14-2.78-36.68-14.61-9.64-9.08-20.91-25.21-29.58-39.71L146.08,93.6c-12.94-21.62-24.81-37.74-31.68-45C107,40.71,97.51,31.23,82.35,31.23c-12.27,0-22.69,8.61-31.41,21.78Z"/><path class="cls-3" d="M82.35,31.23c-12.27,0-22.69,8.61-31.41,21.78C38.61,71.62,31.06,99.34,31.06,126c0,11,2.41,19.41,5.56,24.51L10.14,167.91C3.34,156.6,0,141.76,0,124.85,0,94.1,8.44,62.05,24.49,37.3,38.73,15.35,59.28,0,82.85,0Z"/></svg>
+                  </div>
+                  <div class="spiral-hero-folder-meta"><span class="spiral-hero-folder-name">Meta</span><span class="spiral-hero-folder-handle">Ignitia</span></div>
+                </div>
+                <div class="spiral-hero-folder-count"><strong>940</strong>followers</div>
+              </div>
+              <div class="spiral-hero-folder-grid">
+                <div class="spiral-hero-folder-grid-item"><img src="https://cdn.dribbble.com/userupload/22008015/file/original-ca49a50baf1187a5c2a5f84833b960a4.jpg?format=webp&resize=400x300&vertical=center" alt=""></div>
+                <div class="spiral-hero-folder-grid-item"><img src="https://cdn.dribbble.com/userupload/4166616/file/original-b65ec93ad4a3f6a27bfab57899e8d4e1.png?format=webp&resize=400x300&vertical=center" alt=""></div>
+                <div class="spiral-hero-folder-grid-item"><img src="https://cdn.dribbble.com/userupload/46365846/file/6608e4bb8c933302444f5a5d9d0518a4.jpg?format=webp&resize=400x300&vertical=center" alt=""></div>
+                <div class="spiral-hero-folder-grid-item"><img src="https://cdn.dribbble.com/userupload/46160812/file/5e8907948826b7629951dc5dfc9e6282.jpg?format=webp&resize=400x300&vertical=center" alt=""></div>
+                <div class="spiral-hero-folder-grid-item"><img src="https://cdn.dribbble.com/userupload/44070650/file/original-bee463b2b3f1d1064a3d66521fda35e2.jpeg?format=webp&resize=400x300&vertical=center" alt=""></div>
+                <div class="spiral-hero-folder-grid-item"><img src="https://cdn.dribbble.com/userupload/45344903/file/ad14ef1d7eb223a91967f43404664e29.png?format=webp&resize=400x300&vertical=center" alt=""></div>
+              </div>
+              <div class="spiral-hero-folder-footer"><span class="spiral-hero-folder-footer-label">View profile</span><span class="spiral-hero-folder-footer-arrow">→</span></div>
+            </div>
+          </div>
+
+         
+
+        </div>
+      </div>
+
+      <!-- Heading + subtext -->
+      <div class="spiral-hero-label">
+        <h1 class="spiral-hero-heading">PURE&nbsp;<span class="spiral-hero-dim">INTENT</span></h1>
+        <p class="spiral-hero-para"><span class="spiral-hero-cursor-blink"></span></p>
+      </div>
+
+      <div class="spiral-hero-canvas-wrapper"></div>
+    </section>
+  </div>
+
+  <!-- <section class="spiral-hero-about">Khatam</section> -->
+  
+
+ 
+
+    <!-- ===== CHALLENGES & SOLUTIONS ===== -->
+    <div class="challenges-wrap">
+
+      <!-- Intro panel -->
+      <section class="cs-intro">
+        <p class="cs-intro-label">Challenges &amp; Solutions</p>
+        <h1 class="cs-intro-h1">The problems holding your brand back — and how we fix them.</h1>
+        <div class="cs-intro-row">
+          <p class="cs-intro-desc">
+            Scroll through five real obstacles companies face in web development,
+            marketing, and AI automation — and see the precise solution for each one.
+          </p>
+          <div class="scroll-hint" aria-hidden="true">
+            <div class="scroll-line"></div>
+            <span>Scroll</span>
+          </div>
+        </div>
+      </section>
+
+      <!-- DESKTOP: pinned cards -->
+      <div class="pin-outer" id="pinOuter">
+        <div class="pin-inner" id="pinInner">
+          <div class="top-strip">
+            <div class="strip-left">
+              <span class="counter" id="counter">01</span>
+              <span class="counter-total">/ 05</span>
+            </div>
+            <div class="strip-right" id="dotsContainer" aria-hidden="true"></div>
+          </div>
+
+          <div class="content-area">
+            <div class="col-left">
+              <div class="problem-tag">Problem</div>
+              <span class="prob-cat" id="probCat">Web Presence</span>
+              <h2 class="prob-headline" id="probHeadline">Your website is invisible to the people who matter.</h2>
+              <p class="prob-body" id="probBody">
+                Beautifully built and painfully undiscovered. Without technical SEO,
+                search intent alignment, and performance architecture, your digital
+                storefront sits in silence.
+              </p>
+            </div>
+            <div class="col-divider" aria-hidden="true"></div>
+            <div class="col-right">
+              <div class="solution-tag">Solution</div>
+              <span class="sol-cat" id="solCat">Web Presence</span>
+              <h3 class="sol-headline" id="solHeadline">We engineer your visibility from the ground up.</h3>
+              <p class="sol-body" id="solBody">
+                Full technical SEO audits, Core Web Vitals optimization, and content
+                architecture built around how people actually search. Your site becomes
+                the answer, not the afterthought.
+              </p>
+              <div class="outcomes" id="outcomes">
+                <div class="outcome"><span>Organic traffic ×3</span><span class="outcome-arrow" aria-hidden="true">↗</span></div>
+                <div class="outcome"><span>Top 3 search rankings</span><span class="outcome-arrow" aria-hidden="true">↗</span></div>
+                <div class="outcome"><span>Technical SEO foundation</span><span class="outcome-arrow" aria-hidden="true">↗</span></div>
+              </div>
+            </div>
+          </div>
+
+          <div class="progress-track" aria-hidden="true">
+            <div class="progress-fill" id="progressFill"></div>
+          </div>
+        </div>
+        <!-- Scroll height for pin animation -->
+        <div style="height: 500vh" aria-hidden="true"></div>
+      </div>
+
+      <!-- MOBILE: carousel -->
+      <div class="mobile-section" id="mobileSection">
+        <div class="mob-bar">
+          <div>
+            <span class="mob-counter" id="mobCounter">01</span>
+            <span class="mob-counter-total">/ 05</span>
+          </div>
+          <div class="mob-dots" id="mobDots" aria-hidden="true"></div>
+        </div>
+        <div class="mob-progress" aria-hidden="true">
+          <div class="mob-progress-fill" id="mobProgressFill" style="width: 20%"></div>
+        </div>
+        <div class="mob-track-wrap" id="mobTrackWrap">
+          <div class="mob-track" id="mobTrack"></div>
+        </div>
+        <p class="mob-swipe-hint" id="mobSwipeHint" aria-hidden="true">swipe to navigate →</p>
+        <div class="mob-nav">
+          <button class="mob-btn" id="mobPrev" disabled aria-label="Previous card">
+            <svg width="14" height="14" viewBox="0 0 14 14" fill="none" aria-hidden="true">
+              <path d="M13 7H1M7 1L1 7l6 6" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+            </svg>
+            Prev
+          </button>
+          <button class="mob-btn" id="mobNext" aria-label="Next card">
+            Next
+            <svg width="14" height="14" viewBox="0 0 14 14" fill="none" aria-hidden="true">
+              <path d="M1 7h12M7 1l6 6-6 6" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+            </svg>
+          </button>
+        </div>
+      </div>
+
+    </div><!-- /.challenges-wrap -->
+
+        <!-- component content starts here — no html/body styles used -->
+    <!-- Text Reveal Section (renamed) -->
+    <div class="about-contact-reveal-section" id="AABOUT">
+        <div class="about-contact-sticky-wrapper">
+            <div class="about-contact-text-block">
+                <p>Born from curiosity</p>
+                <p>and built through collaboration,</p>
+                <p>Ignitia exists at the intersection of</p>
+                <p>Design, technology and intelligent systems</p>
+                <p>shaping modern digital experiences.</p>
+                
+            </div>
+        </div>
+    </div>
+
+   
+     
+ <!-- Hero Section -->
+    <section class="igitia-service-3-card-section igitia-service-3-card-hero" id="services">
+
+        <div class="igitia-service-3-card-hero-heading">
+            <h2>Solutions That Move <em>Brands</em> Forward Faster.</h2>
+        </div>
+
+        <div class="igitia-service-3-card-hero-cards">
+            <div class="igitia-service-3-card-card" id="igitia-service-3-card-hero-card-1">
+                <div class="igitia-service-3-card-flip-card-front">
+                    <div class="igitia-service-3-card-card-title">
+                        <span class="igitia-service-3-card-span">Development</span>
+                        <span class="igitia-service-3-card-span">01</span>
+                    </div>
+                    <span class="igitia-service-3-card-number-ghost">01</span>
+                    <span class="front-label">Development</span>
+                </div>
+            </div>
+            <div class="igitia-service-3-card-card" id="igitia-service-3-card-hero-card-2">
+                <div class="igitia-service-3-card-flip-card-front">
+                    <div class="igitia-service-3-card-card-title">
+                        <span class="igitia-service-3-card-span">Ai-Automation</span>
+                        <span class="igitia-service-3-card-span">02</span>
+                    </div>
+                    <span class="igitia-service-3-card-number-ghost">02</span>
+                    <span class="front-label">Ai-Automation</span>
+                </div>
+            </div>
+            <div class="igitia-service-3-card-card" id="igitia-service-3-card-hero-card-3">
+                <div class="igitia-service-3-card-flip-card-front">
+                    <div class="igitia-service-3-card-card-title">
+                        <span class="igitia-service-3-card-span">Marketing</span>
+                        <span class="igitia-service-3-card-span">03</span>
+                    </div>
+                    <span class="igitia-service-3-card-number-ghost">03</span>
+                    <span class="front-label">Marketing</span>
+                </div>
+            </div>
+        </div>
+
+        <div class="igitia-service-3-card-hero-subtexts">
+            <div class="igitia-service-3-card-hero-subtext-item">
+                <span class="igitia-service-3-card-label">Studio</span>
+                <span class="igitia-service-3-card-value">Ignitia Digital</span>
+            </div>
+            <div class="igitia-service-3-card-hero-subtext-item">
+                <span class="igitia-service-3-card-label">Focus</span>
+                <span class="igitia-service-3-card-value">Digital Experiences</span>
+            </div>
+            <div class="igitia-service-3-card-hero-subtext-item">
+                <span class="igitia-service-3-card-label">Based in</span>
+                <span class="igitia-service-3-card-value">India</span>
+            </div>
+            <div class="igitia-service-3-card-hero-subtext-item">
+                <span class="igitia-service-3-card-label">Scroll to explore</span>
+                <span class="igitia-service-3-card-value">↓</span>
+            </div>
+        </div>
+
+    </section>
+
+    <!-- About Section -->
+    <section class="igitia-service-3-card-section igitia-service-3-card-about">
+        <div class="igitia-service-3-card-about-inner">
+            <h2>
+                We make<br>
+                <span class="igitia-service-3-card-outline igitia-service-3-card-indent">the internet</span><br>
+                look good.
+            </h2>
+            <p class="igitia-service-3-card-about-sub-text">From the first Design to the final deploy — we handle it all. No hand-holding required, no corners cut. Just sharp thinking, clean design, and code that actually works.</p>
+            <span class="igitia-service-3-card-about-sub">Scroll to see our services ↓</span>
+        </div>
+    </section>
+
+    <!--
+        SCROLL CONTAINER: Cards sit first (sticky behind), Services on top.
+        margin-top: -100svh on .cards pulls it up so both occupy the same
+        viewport slot. Services is pinned by GSAP for the scroll duration.
+    -->
+    <div class="igitia-service-3-card-scroll-container">
+
+        <!-- Services Section — header overlay (first = above cards on mobile) -->
+        <section class="igitia-service-3-card-section igitia-service-3-card-services">
+            <div class="igitia-service-3-card-services-header">
+                <h1 class="igitia-service-3-card-h1">Stuff we do so you dont have to</h1>
+            </div>
+        </section>
+
+        <!-- Cards Section — sticky, pulled up behind services on desktop -->
+        <section class="igitia-service-3-card-section igitia-service-3-card-cards">
+            <div class="igitia-service-3-card-cards-container">
+
+                <!-- Card 1 -->
+                <div class="igitia-service-3-card-card" id="igitia-service-3-card-card-1">
+                    <div class="igitia-service-3-card-card-wrapper">
+                        <div class="igitia-service-3-card-flip-card-inner">
+                            <div class="igitia-service-3-card-flip-card-front">
+                                <div class="igitia-service-3-card-card-title">
+                                    <span class="igitia-service-3-card-span">Development</span>
+                                    <span class="igitia-service-3-card-span">01</span>
+                                </div>
+                                <span class="igitia-service-3-card-number-ghost">01</span>
+                                <span class="front-label">Development</span>
+                            </div>
+                            <div class="igitia-service-3-card-flip-card-back">
+                                <div class="igitia-service-3-card-card-title">
+                                    <span class="igitia-service-3-card-span">Development</span>
+                                    <span class="igitia-service-3-card-span">01</span>
+                                </div>
+                                <div class="igitia-service-3-card-card-copy">
+                                    <p class="igitia-service-3-card-p">SaaS Software</p>
+                                    <p class="igitia-service-3-card-p">CRM/CMS Software</p>
+                                    <p class="igitia-service-3-card-p">Websites</p>
+                                    <p class="igitia-service-3-card-p">App Dvelopment</p>
+                                    <p class="igitia-service-3-card-p">Ecommerce store</p>
+                                    <p class="igitia-service-3-card-p">Quick commerce</p>
+                                </div>
+                                <div class="igitia-service-3-card-card-title">
+                                    <span class="igitia-service-3-card-span">01</span>
+                                    <span class="igitia-service-3-card-span">Development</span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Card 2 -->
+                <div class="igitia-service-3-card-card" id="igitia-service-3-card-card-2">
+                    <div class="igitia-service-3-card-card-wrapper">
+                        <div class="igitia-service-3-card-flip-card-inner">
+                            <div class="igitia-service-3-card-flip-card-front">
+                                <div class="igitia-service-3-card-card-title">
+                                    <span class="igitia-service-3-card-span">Ai-Automation</span>
+                                    <span class="igitia-service-3-card-span">02</span>
+                                </div>
+                                <span class="igitia-service-3-card-number-ghost">02</span>
+                                <span class="front-label">Ai-Automation</span>
+                            </div>
+                            <div class="igitia-service-3-card-flip-card-back">
+                                <div class="igitia-service-3-card-card-title">
+                                    <span class="igitia-service-3-card-span">Ai-Automation</span>
+                                    <span class="igitia-service-3-card-span">02</span>
+                                </div>
+                                <div class="igitia-service-3-card-card-copy">
+                                    <p class="igitia-service-3-card-p">Chatbot</p>
+                                    <p class="igitia-service-3-card-p">Predictive analytics</p>
+                                    <p class="igitia-service-3-card-p">workflow Automation</p>
+                                    <p class="igitia-service-3-card-p">Support and Maintenance</p>
+                                    <p class="igitia-service-3-card-p">Automated Customer Support</p>
+                                    
+                                </div>
+                                <div class="igitia-service-3-card-card-title">
+                                    <span class="igitia-service-3-card-span">02</span>
+                                    <span class="igitia-service-3-card-span">Ai-Automation</span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Card 3 -->
+                <div class="igitia-service-3-card-card" id="igitia-service-3-card-card-3">
+                    <div class="igitia-service-3-card-card-wrapper">
+                        <div class="igitia-service-3-card-flip-card-inner">
+                            <div class="igitia-service-3-card-flip-card-front">
+                                <div class="igitia-service-3-card-card-title">
+                                    <span class="igitia-service-3-card-span">Marketing</span>
+                                    <span class="igitia-service-3-card-span">03</span>
+                                </div>
+                                <span class="igitia-service-3-card-number-ghost">03</span>
+                                <span class="front-label">Marketing</span>
+                            </div>
+                            <div class="igitia-service-3-card-flip-card-back">
+                                <div class="igitia-service-3-card-card-title">
+                                    <span class="igitia-service-3-card-span">Marketing</span>
+                                    <span class="igitia-service-3-card-span">03</span>
+                                </div>
+                                <div class="igitia-service-3-card-card-copy">
+                                    <p class="igitia-service-3-card-p">Video Editing</p>
+                                    <p class="igitia-service-3-card-p">SEO Marketing</p>
+                                    <p class="igitia-service-3-card-p">Product design/mockup</p>
+                                    <p class="igitia-service-3-card-p">Personal Branding</p>
+                                    <p class="igitia-service-3-card-p">Ui/UX design</p>
+                                    
+                                </div>
+                                <div class="igitia-service-3-card-card-title">
+                                    <span class="igitia-service-3-card-span">03</span>
+                                    <span class="igitia-service-3-card-span">Marketing</span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+            </div>
+        </section>
+
+    </div><!-- /.igitia-service-3-card-scroll-container -->
+
+    <!-- wrapper div takes over all body styling -->
+  <div class="why-we-page-wrapper">
+
+    <!-- HEADING -->
+    <section class="why-we-hero">
+      <h1>REASONS TO<br>CHOOSE IGNITIA</h1>
+    </section>
+
+    <!-- MARQUEE -->
+    <div class="why-we-tracks-wrap">
+      <div class="why-we-tracks">
+
+        <!-- track A -->
+        <div class="why-we-track why-we-track-a">
+          <div class="why-we-pill"><span class="why-we-dot"></span>Long term support</div>
+          <div class="why-we-pill"><span class="why-we-dot"></span>Proven ROI</div>
+          <div class="why-we-pill"><span class="why-we-dot"></span>End-to-End Execution</div>
+          <div class="why-we-pill"><span class="why-we-dot"></span>Transparent Reporting</div>
+          <div class="why-we-pill"><span class="why-we-dot"></span>Rapid Prototyping</div>
+          <div class="why-we-pill"><span class="why-we-dot"></span>Creative Excellence</div>
+          <div class="why-we-pill"><span class="why-we-dot"></span>Bold Ideas</div>
+          <!-- duplicate set for seamless loop -->
+          <div class="why-we-pill"><span class="why-we-dot"></span>Data-Driven Strategy</div>
+          <div class="why-we-pill"><span class="why-we-dot"></span>Proven ROI</div>
+          <div class="why-we-pill"><span class="why-we-dot"></span>End-to-End Execution</div>
+          <div class="why-we-pill"><span class="why-we-dot"></span>Transparent Reporting</div>
+          <div class="why-we-pill"><span class="why-we-dot"></span>Rapid Prototyping</div>
+          <div class="why-we-pill"><span class="why-we-dot"></span>Creative Excellence</div>
+          <div class="why-we-pill"><span class="why-we-dot"></span>Bold Ideas</div>
+        </div>
+
+        <!-- track B -->
+        <div class="why-we-track why-we-track-b">
+          <div class="why-we-pill"><span class="why-we-dot"></span>Scalable Solutions</div>
+          <div class="why-we-pill"><span class="why-we-dot"></span>Dedicated Team</div>
+          <div class="why-we-pill"><span class="why-we-dot"></span>Flexible Engagement</div>
+          <div class="why-we-pill"><span class="why-we-dot"></span>Industry Expertise</div>
+          <div class="why-we-pill"><span class="why-we-dot"></span>On-Time Delivery</div>
+          <div class="why-we-pill"><span class="why-we-dot"></span>Client-First Mindset</div>
+          <div class="why-we-pill"><span class="why-we-dot"></span>Zero Fluff</div>
+          <!-- duplicate set -->
+          <div class="why-we-pill"><span class="why-we-dot"></span>Scalable Solutions</div>
+          <div class="why-we-pill"><span class="why-we-dot"></span>Dedicated Team</div>
+          <div class="why-we-pill"><span class="why-we-dot"></span>Flexible Engagement</div>
+          <div class="why-we-pill"><span class="why-we-dot"></span>Industry Expertise</div>
+          <div class="why-we-pill"><span class="why-we-dot"></span>On-Time Delivery</div>
+          <div class="why-we-pill"><span class="why-we-dot"></span>Client-First Mindset</div>
+          <div class="why-we-pill"><span class="why-we-dot"></span>Zero Fluff</div>
+        </div>
+
+        <!-- track C -->
+        <div class="why-we-track why-we-track-c">
+          <div class="why-we-pill"><span class="why-we-dot"></span>Multi-Disciplinary Talent</div>
+          <div class="why-we-pill"><span class="why-we-dot"></span>Agile Workflows</div>
+          <div class="why-we-pill"><span class="why-we-dot"></span>Performance-Obsessed</div>
+          <div class="why-we-pill"><span class="why-we-dot"></span>Growth Partnerships</div>
+          <div class="why-we-pill"><span class="why-we-dot"></span>Design Sprint Certified</div>
+          <div class="why-we-pill"><span class="why-we-dot"></span>Async-Ready Teams</div>
+          <div class="why-we-pill"><span class="why-we-dot"></span>Talent On-Demand</div>
+          <!-- duplicate set -->
+          <div class="why-we-pill"><span class="why-we-dot"></span>Multi-Disciplinary Talent</div>
+          <div class="why-we-pill"><span class="why-we-dot"></span>Agile Workflows</div>
+          <div class="why-we-pill"><span class="why-we-dot"></span>Performance-Obsessed</div>
+          <div class="why-we-pill"><span class="why-we-dot"></span>Growth Partnerships</div>
+          <div class="why-we-pill"><span class="why-we-dot"></span>Design Sprint Certified</div>
+          <div class="why-we-pill"><span class="why-we-dot"></span>Async-Ready Teams</div>
+          <div class="why-we-pill"><span class="why-we-dot"></span>Talent On-Demand</div>
+        </div>
+
+      </div>
+    </div>
+
+    <!-- no CTA section in original body, so omitted -->
+
+  </div> 
+    
+    <!-- ① Unique SVG filter for flame text animation (won't clash with footer #flame-metaball) -->
+<svg xmlns="http://www.w3.org/2000/svg" style="position:absolute;width:0;height:0;">
+  <defs>
+    <filter id="fta-metaball">
+      <feGaussianBlur in="SourceGraphic" stdDeviation="15" result="blur"/>
+      <feColorMatrix in="blur" mode="matrix"
+        values="1 0 0 0 0  0 1 0 0 0  0 0 1 0 0  0 0 0 60 -9"/>
+    </filter>
+  </defs>
+</svg>
+
+<!-- SECTION 1 — IGNITIA flame intro -->
+<!-- <section class="flame-text-animation-section">
+  <div id="flame-text-animation-emitter"></div>
+  <canvas id="flame-text-animation-canvas"></canvas>
+  <div class="flame-text-animation-wrapper">
+    <div class="flame-text-animation-i">I</div>
+    <div class="flame-text-animation-rest">
+      <span>G</span><span>N</span><span>I</span><span>T</span><span>I</span><span>A</span>
+    </div>
+  </div>
+</section> -->
+
+<!-- SECTION 2 — "WE ARE NOT AN AGENCY" slide-in -->
+<div class="flame-text-animation-stack-section" id="flame-text-animation-stack">
+  <div class="flame-text-animation-word-line"><p class="flame-text-animation-slide-right">WE</p></div>
+  <div class="flame-text-animation-word-line"><p class="flame-text-animation-slide-left">ARE</p></div>
+  <div class="flame-text-animation-word-line"><p class="flame-text-animation-slide-right">NOT AN</p></div>
+  <div class="flame-text-animation-word-line"><p class="flame-text-animation-slide-left">AGENCY</p></div>
+  <div class="flame-text-animation-word-line"><p class="flame-text-animation-slide-right">WE ARE</p></div>
+  <div class="flame-text-animation-word-line"><p class="flame-text-animation-slide-left">YOUR</p></div>
+  <div class="flame-text-animation-word-line"><p class="flame-text-animation-slide-right">GROWTH PARTNER</p></div>
+</div>
+  
+<section class="founder-3-ig-section founder-3-ig-sticky" id="founder-3-ig-sticky">
+	<div class="founder-3-ig-sticky-header">
+		<h1 class="founder-3-ig-h1">Faces Behind Ignitia</h1>
+	</div>
+
+	<div class="founder-3-ig-card-container">
+		<div class="founder-3-ig-card" id="founder-3-ig-card-1">
+			<div class="founder-3-ig-card-front">
+				<img class="founder-3-ig-img" src="image_part_001.jpg" alt="image part 001" border="0">
+			</div>
+			<div class="founder-3-ig-card-back">
+				<span class="founder-3-ig-card-num">Vision</span>
+				<div class="founder-3-ig-quote-block">
+					<blockquote><span class="founder-3-ig-quote-open">"</span>Growth isn't luck. It's the result of the right strategy meeting the right audience.<span class="founder-3-ig-quote-close">"</span></blockquote>
+				</div>
+				<div class="founder-3-ig-attribution">
+					<span class="founder-3-ig-author-name">Karan</span>
+					<span class="founder-3-ig-author-role">Co-founder</span>
+				</div>
+			</div>
+		</div>
+
+		<div class="founder-3-ig-card" id="founder-3-ig-card-2">
+			<div class="founder-3-ig-card-front">
+				<img class="founder-3-ig-img" src="image_part_002.jpg" alt="image part 002" border="0">
+			</div>
+			<div class="founder-3-ig-card-back">
+				<span class="founder-3-ig-card-num">Craft</span>
+				<div class="founder-3-ig-quote-block">
+					<blockquote><span class="founder-3-ig-quote-open">"</span>Automation isn't about replacing work. It's about removing friction.<span class="founder-3-ig-quote-close">"</span></blockquote>
+				</div>
+				<div class="founder-3-ig-attribution">
+					<span class="founder-3-ig-author-name">Sumit</span>
+					<span class="founder-3-ig-author-role">Co-founder</span>
+				</div>
+			</div>
+		</div>
+
+		<div class="founder-3-ig-card" id="founder-3-ig-card-3">
+			<div class="founder-3-ig-card-front">
+				<img class="founder-3-ig-img" src="image_part_003.jpg" alt="image part 003" border="0">
+			</div>
+			<div class="founder-3-ig-card-back">
+				<span class="founder-3-ig-card-num">Systems</span>
+				<div class="founder-3-ig-quote-block">
+					<blockquote><span class="founder-3-ig-quote-open">"</span>Great interfaces disappear, leaving only the experience behind.<span class="founder-3-ig-quote-close">"</span></blockquote>
+				</div>
+				<div class="founder-3-ig-attribution">
+					<span class="founder-3-ig-author-name">Arman</span>
+					<span class="founder-3-ig-author-role">Co-founder</span>
+				</div>
+			</div>
+		</div>
+	</div>
+	<span class="founder-3-ig-tap-hint" id="founder-3-ig-tap-hint">Tap a card to reveal</span>
+</section>
+
+ 
+    <section class="contact-section-container spotlight">
+    <div class="contact-section-spotlight-content">
+        <div class="contact-section-spotlight-bg">
+            <img class="contact-section-image" src="fui-gui-3d-vector-landscape-scan-grid-abstract-futuristic-background-scifi-hitech-design.png" alt="mesh">
+        </div>
+        <h1 class="contact-section-heading">EVERYTHING YOUR BRAND NEEDS TO GROW</h1>
+    </div>
+
+    <div class="contact-section-header">
+        <div class="contact-section-header-content">
+            <h1 class="contact-section-heading">IS VERY CLOSE, JUST DROP A HELLO</h1>
+            <p class="contact-section-paragraph">We are a team of passionate individuals dedicated to providing high-quality services.</p>
+        </div>
+    </div>
+
+    <div class="features">
+        <div class="contact-section-feature">
+            <div class="contact-section-feature-bg"></div>
+            <div class="contact-section-feature-content"><p class="contact-section-paragraph">automation</p></div>
+        </div>
+        <div class="contact-section-feature">
+            <div class="contact-section-feature-bg"></div>
+            <div class="contact-section-feature-content"><p class="contact-section-paragraph">ai</p></div>
+        </div>
+        <div class="contact-section-feature">
+            <div class="contact-section-feature-bg"></div>
+            <div class="contact-section-feature-content"><p class="contact-section-paragraph">marketing</p></div>
+        </div>
+        <div class="contact-section-feature">
+            <div class="contact-section-feature-bg"></div>
+            <div class="contact-section-feature-content"><p class="contact-section-paragraph">development</p></div>
+        </div>
+        <div class="contact-section-feature">
+            <div class="contact-section-feature-bg"></div>
+            <div class="contact-section-feature-content"><p class="contact-section-paragraph">seo</p></div>
+        </div>
+        <div class="contact-section-feature">
+            <div class="contact-section-feature-bg"></div>
+            <div class="contact-section-feature-content"><p class="contact-section-paragraph">Editing</p></div>
+        </div>
+        <div class="contact-section-feature">
+            <div class="contact-section-feature-bg"></div>
+            <div class="contact-section-feature-content"><p class="contact-section-paragraph">design</p></div>
+        </div>
+    </div>
+
+    <a href="contact.html" class="contact-section-search-bar">
+        <p class="contact-section-paragraph">Contact Us</p>
+    </a>
+</section>
+    
+    <!-- =====================================================
+     IGNITIA TESTIMONIALS SECTION
+     Replace the entire .what-we-can-wrapper div with this.
+     Also remove the what-we-can scripts from gsap.js (see
+     testimonials.js for the replacement JS block).
+     ===================================================== -->
+
+<section class="ign-tst-section" id="ign-tst-works">
+
+  <!-- Header -->
+  <div class="ign-tst-header" id="ign-tst-header">
+    <p class="ign-tst-eyebrow">Client Voices</p>
+    <h2 class="ign-tst-title">Why they trust</h2>
+  </div>
+
+  <!-- DESKTOP: fan-out deck (>1100px) -->
+  <div class="ign-tst-deck" id="ign-tst-deck">
+
+    <div class="ign-tst-card" data-ign-tst-idx="0">
+      <p class="ign-tst-quote">"They made everything simple for us. The site looks clean and cliens find it easy to connect."</p>
+      <div class="ign-tst-footer">
+        <div class="ign-tst-avatar" style="background:#e0e7ff;color:#3d4ab5;">AJ</div>
+        <div>
+          <p class="ign-tst-name">Akash Jaiswal</p>
+          <p class="ign-tst-role">Founder, International Immigration</p>
+        </div>
+      </div>
+    </div>
+
+    <div class="ign-tst-card" data-ign-tst-idx="1">
+      <p class="ign-tst-quote">"Really smooth experience. The store feels fast and much easier for our customers to use."</p>
+      <div class="ign-tst-footer">
+        <div class="ign-tst-avatar" style="background:#fef3c7;color:#b07a10;">RJ</div>
+        <div>
+          <p class="ign-tst-name">Rahul Gupta</p>
+          <p class="ign-tst-role">Founder, Fittronics Global Pvt Ltd</p>
+        </div>
+      </div>
+    </div>
+
+    <div class="ign-tst-card" data-ign-tst-idx="2">
+      <p class="ign-tst-quote">"Our conversion rates doubled after the catalauge site went live."</p>
+      <div class="ign-tst-footer">
+        <div class="ign-tst-avatar" style="background:#d1fae5;color:#1f7a52;">AK</div>
+        <div>
+          <p class="ign-tst-name">Arvinder Kaur</p>
+          <p class="ign-tst-role">Founder, Woven Wonders</p>
+        </div>
+      </div>
+    </div>
+
+    <div class="ign-tst-card" data-ign-tst-idx="3">
+      <p class="ign-tst-quote">"Sophisticated, timeless, and technically flawless. Exactly what we needed."</p>
+      <div class="ign-tst-footer">
+        <div class="ign-tst-avatar" style="background:#fae8ff;color:#a03558;">RS</div>
+        <div>
+          <p class="ign-tst-name">Ritik Sharma</p>
+          <p class="ign-tst-role">Educator</p>
+        </div>
+      </div>
+    </div>
+
+  </div><!-- /.ign-tst-deck -->
+
+  <!-- TABLET + MOBILE: swipe carousel (≤1100px) -->
+  <div class="ign-tst-carousel-outer" id="ign-tst-carousel-outer">
+    <div class="ign-tst-carousel-vp" id="ign-tst-carousel-vp">
+      <div class="ign-tst-carousel-track" id="ign-tst-carousel-track">
+
+        <div class="ign-tst-slide">
+          <div class="ign-tst-slide-inner">
+            <p class="ign-tst-quote">"They made everything simple for us. The site looks clean and cliens find it easy to connect."</p>
+            <div class="ign-tst-footer">
+              <div class="ign-tst-avatar" style="background:#e0e7ff;color:#3d4ab5;">AJ</div>
+              <div>
+                <p class="ign-tst-name">Akash Jaiswal</p>
+                <p class="ign-tst-role">Founder, International Immigration</p>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="ign-tst-slide">
+          <div class="ign-tst-slide-inner">
+            <p class="ign-tst-quote">"Really smooth experience. The store feels fast and much easier for our customers to use."</p>
+            <div class="ign-tst-footer">
+              <div class="ign-tst-avatar" style="background:#fef3c7;color:#b07a10;">RG</div>
+              <div>
+                <p class="ign-tst-name">Rahul Gupta</p>
+                <p class="ign-tst-role">Founder, Fittronics Global Pvt Ltd</p>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="ign-tst-slide">
+          <div class="ign-tst-slide-inner">
+            <p class="ign-tst-quote">"Our conversion rates doubled after the Catalauge site went live."</p>
+            <div class="ign-tst-footer">
+              <div class="ign-tst-avatar" style="background:#d1fae5;color:#1f7a52;">AK</div>
+              <div>
+                <p class="ign-tst-name">Arvinder Kaur</p>
+                <p class="ign-tst-role">Founder, Woven Wonders</p>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="ign-tst-slide">
+          <div class="ign-tst-slide-inner">
+            <p class="ign-tst-quote">"Sophisticated, timeless, and technically flawless. Exactly what we needed."</p>
+            <div class="ign-tst-footer">
+              <div class="ign-tst-avatar" style="background:#fae8ff;color:#a03558;">RK</div>
+              <div>
+                <p class="ign-tst-name">Ritik Sharma</p>
+                <p class="ign-tst-role">Educator</p>
+              </div>
+            </div>
+          </div>
+        </div>
+
+      </div><!-- /.ign-tst-carousel-track -->
+    </div><!-- /.ign-tst-carousel-vp -->
+    <div class="ign-tst-dots" id="ign-tst-dots"></div>
+  </div><!-- /.ign-tst-carousel-outer -->
+
+</section>
+
+
+
+
+  
+
+  <!-- ===== FOOTER ===== -->
+  <footer class="footer">
+    <div class="footer-rule"></div>
+
+    <!-- ZONE 1: CTA -->
+    <div class="zone-cta">
+      <div class="cta-headline fi">
+        <h2>Ready to ignite<br /><em>your next project?</em></h2>
+      </div>
+      <div class="cta-right fi">
+        <div class="badge">
+          <span class="badge-dot" aria-hidden="true"></span>
+          Available for projects · Siliguri, India
+        </div>
+        <a class="email-btn" href="mailto:ignitia.digital@gmail.com" aria-label="Email Ignitia Digital">
+          <span class="email-btn-text">ignitia.digital@gmail.com</span>
+          <span class="email-btn-icon" aria-hidden="true">↗</span>
+        </a>
+      </div>
+    </div>
+
+    <!-- ZONE 2: LINKS -->
+    <div class="zone-links">
+      <div class="col fi">
+        <div class="col-head">Services</div>
+        <a class="nav-link" href="contact.html">App Development <span class="nav-link-arr" aria-hidden="true">↗</span></a>
+        <a class="nav-link" href="contact.html">Software Development <span class="nav-link-arr" aria-hidden="true">↗</span></a>
+        <a class="nav-link" href="contact.html">AI Automation <span class="nav-link-arr" aria-hidden="true">↗</span></a>
+        <a class="nav-link" href="contact.html">Marketing <span class="nav-link-arr" aria-hidden="true">↗</span></a>
+      </div>
+
+      <div class="col fi">
+        <div class="col-head">Social</div>
+        <a class="nav-link" href="https://www.instagram.com/ignitia_digital?igsh=a245Mmg1enh2eTNm">Instagram <span class="nav-link-arr" aria-hidden="true">↗</span></a>
+        <a class="nav-link" href="https://www.linkedin.com/company/ignitia_digital/">LinkedIn <span class="nav-link-arr" aria-hidden="true">↗</span></a>
+        <a class="nav-link" href="https://www.facebook.com/profile.php?id=61582486065123">Facebook <span class="nav-link-arr" aria-hidden="true">↗</span></a>
+      </div>
+
+      <div class="col fi">
+        <div class="col-head">Company</div>
+        <a class="nav-link" href="#AABOUT">About <span class="nav-link-arr" aria-hidden="true">↗</span></a>
+        <a class="nav-link" href="#works">Works <span class="nav-link-arr" aria-hidden="true">↗</span></a>
+        <a class="nav-link" href="#services">Services <span class="nav-link-arr" aria-hidden="true">↗</span></a>
+        <a class="nav-link" href="contact.html">Contact <span class="nav-link-arr" aria-hidden="true">↗</span></a>
+      </div>
+
+      <div class="col fi">
+        <div class="col-head">Contact</div>
+        <address class="contact-block">
+          <div class="contact-row">
+            <span class="contact-row-label">Location</span>
+            <span class="contact-row-val">Siliguri, West Bengal<br />India — 734 001</span>
+          </div>
+          <div class="contact-row">
+            <span class="contact-row-label">Phone</span>
+            <a class="contact-row-val" href="tel:+919002733561">+91 9002733561</a>
+          </div>
+          <div class="contact-row">
+            <span class="contact-row-label">Email</span>
+            <a class="contact-row-val" href="mailto:ignitia.digital@gmail.com">ignitia.digital@gmail.com</a>
+          </div>
+        </address>
+      </div>
+    </div>
+
+    <!-- FLAME CANVAS + GHOST TEXT + BOTTOM BAR -->
+    <div class="footer-base">
+      <svg id="flame-svg" xmlns="http://www.w3.org/2000/svg" aria-hidden="true" focusable="false">
+        <defs>
+          <filter id="flame-metaball" color-interpolation-filters="sRGB">
+            <feGaussianBlur in="SourceGraphic" stdDeviation="7" result="blur"/>
+            <feColorMatrix in="blur" mode="matrix"
+              values="1 0 0 0 0
+                      1 0 0 0 0
+                      1 0 0 0 0
+                      0 0 0 28 -8"/>
+          </filter>
+        </defs>
+      </svg>
+      <canvas id="flame-canvas" aria-hidden="true"></canvas>
+      <div class="bg-text fi" aria-hidden="true">IGNITIA</div>
+      <div class="zone-bottom fi">
+        <p class="copy">© 2026 Ignitia Digital. All rights reserved.</p>
+        <nav class="legal" aria-label="Legal links">
+          <a href="https://docs.google.com/document/d/15PcEl1sGXOMSr6FPHVmlJAdbzJDy7dVY3iOevQLFAvc/edit?usp=sharing">Privacy Policy</a>
+          <a href="https://docs.google.com/document/d/1GNr1wu-P_mAf9k5UukgTuaNtKXuFisl41yHMldFwKdU/edit?usp=sharing">Terms of Use</a>
+        </nav>
+      </div>
+    </div>
+  </footer>
+
+ 
+<!-- <script src="https://cdn.jsdelivr.net/npm/lenis@1.3.17/dist/lenis.min.js" defer></script> -->
+
+<!-- ② GSAP core + plugins -->
+<script src="https://cdn.jsdelivr.net/npm/gsap@3.14.1/dist/gsap.min.js" defer></script>
+<script src="https://cdn.jsdelivr.net/npm/gsap@3.14.1/dist/ScrollTrigger.min.js" defer></script>
+<script src="https://cdn.jsdelivr.net/npm/gsap@3.14.1/dist/SplitText.min.js" defer></script>
+<script src="https://cdn.jsdelivr.net/npm/gsap@3.14.1/dist/CustomEase.min.js" defer></script>
+
+<!-- ③ Your module scripts — lenis.js is imported internally by each file -->
+       <!-- shared Lenis — loads first -->
+<script type="module" src="./gsap.js"></script>
+<script type="module" src="./script.js"></script>
+<script type="module" src="./hero-sec.js"></script>
+<script type="module" src="./contact-section.js"></script>
+<script type="module" src="./what-we-can-do.js"></script>
+<script type="module" src="./footer.js"></script>
+<script type="module" src="./loader.js"></script>     <!-- ALWAYS last -->
+<script src="about.js" defer></script>
+</body>
+</html>

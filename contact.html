@@ -1,0 +1,902 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Contact</title>
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:ital,opsz,wght@0,9..40,300;0,9..40,400;0,9..40,500;1,9..40,400&display=swap" rel="stylesheet">
+<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/gsap.min.js"></script>
+<link rel="stylesheet" href="style.css">
+<link rel="icon" type="image/x-icon" href="ignitia-favicon-bgr.png">
+<script type="importmap">
+  {
+    "imports": {
+      "three":         "https://unpkg.com/three@0.165.0/build/three.module.js",
+      "gsap":          "https://cdn.jsdelivr.net/npm/gsap@3.14.1/dist/gsap.min.js",
+      "ScrollTrigger": "https://cdn.jsdelivr.net/npm/gsap@3.14.1/dist/ScrollTrigger.min.js"
+    }
+  }
+  </script>
+<style>
+@import url('https://fonts.cdnfonts.com/css/pp-neue-montreal');
+
+*, *::before, *::after { margin: 0; padding: 0; box-sizing: border-box; }
+
+:root {
+  --bg: #ffffff;
+  --ink: #0e0e0e;
+  --soft: #e4e4e4;
+  --mid: #9a9a9a;
+  --subtle: #d0d0d0;
+}
+
+html { scroll-behavior: smooth; }
+
+body {
+  font-family: 'PP Neue Montreal', 'DM Sans', sans-serif;
+  font-weight: 500;
+  background: var(--bg);
+  color: var(--ink);
+  overflow-x: hidden;
+  cursor: none;
+}
+
+/* ── hide cursor on touch/mobile ── */
+@media (hover: none) {
+  body { cursor: auto; }
+  .c-dot, .c-ring { display: none; }
+}
+
+/* ─── CURSOR ─── */
+.c-dot {
+  position: fixed;
+  width: 8px; height: 8px;
+  background: var(--ink);
+  border-radius: 50%;
+  pointer-events: none;
+  z-index: 99999;
+  transform: translate(-50%,-50%);
+  will-change: left, top;
+}
+.c-ring {
+  position: fixed;
+  width: 36px; height: 36px;
+  border: 1px solid rgba(14,14,14,0.35);
+  border-radius: 50%;
+  pointer-events: none;
+  z-index: 99998;
+  transform: translate(-50%,-50%);
+  transition: width 0.28s ease, height 0.28s ease;
+  will-change: left, top;
+}
+
+/* ─── LOADER ─── */
+#loader {
+  position: fixed; inset: 0;
+  background: #0e0e0e;
+  z-index: 9999;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  overflow: hidden;
+}
+
+#ld-bar-bg {
+  position: absolute;
+  bottom: 0; left: 0; right: 0;
+  height: 1px;
+  background: rgba(255,255,255,0.06);
+}
+#ld-bar {
+  height: 100%; width: 0%;
+  background: rgba(255,255,255,0.3);
+  transition: width 0.08s linear;
+}
+
+#ld-pct {
+  position: absolute;
+  top: 36px; right: 36px;
+  font-size: 11px; font-weight: 400;
+  letter-spacing: 0.2em; text-transform: uppercase;
+  color: rgba(255,255,255,0.22);
+  font-family: 'PP Neue Montreal','DM Sans',sans-serif;
+}
+
+#ld-word {
+  display: flex;
+  align-items: center;
+  overflow: hidden;
+  padding: 0 5vw;
+}
+.ld-ch {
+  display: inline-block;
+  font-family: 'PP Neue Montreal','DM Sans',sans-serif;
+  font-weight: 400;
+  font-size: clamp(72px, 18vw, 220px);
+  color: #ffffff;
+  letter-spacing: -0.04em;
+  line-height: 1;
+  transform: translateY(105%);
+  opacity: 0;
+}
+.ld-ch.space {
+  width: 0.28em;
+  display: inline-block;
+}
+
+/* ─── PAGE ─── */
+#page { opacity: 0; }
+
+/* ─── HERO ─── */
+.hero {
+  min-height: 100svh;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: clamp(72px, 10vw, 120px) clamp(20px, 5vw, 64px) clamp(80px, 10vw, 120px);
+  position: relative;
+}
+
+/* ── SAY HI BADGE ── */
+.say-hi-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 0;
+  border: 1px solid var(--subtle);
+  border-radius: 100px;
+  padding: 9px 20px;
+  font-size: 11px;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  color: var(--mid);
+  margin-bottom: clamp(32px, 5vw, 56px);
+  font-weight: 400;
+  cursor: none;
+  overflow: hidden;
+  transition: border-color 0.3s, color 0.3s, padding 0.35s cubic-bezier(0.16,1,0.3,1);
+  position: relative;
+}
+
+.say-hi-badge:hover {
+  border-color: var(--ink);
+  color: var(--ink);
+  padding-right: 14px;
+}
+
+.badge-txt { position: relative; z-index: 1; }
+
+.wave-wrap {
+  display: inline-flex;
+  align-items: center;
+  overflow: hidden;
+  width: 0;
+  opacity: 0;
+  margin-left: 0;
+  transition:
+    width 0.38s cubic-bezier(0.16,1,0.3,1),
+    opacity 0.3s ease,
+    margin-left 0.38s cubic-bezier(0.16,1,0.3,1);
+  transform-origin: left center;
+}
+
+.say-hi-badge:hover .wave-wrap {
+  width: 22px;
+  opacity: 1;
+  margin-left: 10px;
+}
+
+.wave-hand {
+  width: 18px; height: 18px;
+  flex-shrink: 0;
+  transform-origin: 50% 90%;
+  stroke: currentColor;
+}
+
+.say-hi-badge:hover .wave-hand {
+  animation: wave-anim 0.75s ease-in-out 0.1s;
+}
+
+@keyframes wave-anim {
+  0%   { transform: rotate(0deg); }
+  15%  { transform: rotate(20deg); }
+  35%  { transform: rotate(-14deg); }
+  55%  { transform: rotate(18deg); }
+  75%  { transform: rotate(-10deg); }
+  100% { transform: rotate(0deg); }
+}
+
+/* ─── HEADLINE ─── */
+.headline {
+  width: 100%;
+  max-width: 1360px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+}
+
+.hl {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  line-height: 0.88;
+}
+.hl.l1 { gap: clamp(12px, 2vw, 22px); flex-wrap: nowrap; }
+.hl.l2 { gap: 0; }
+
+.hl h1 {
+  font-family: 'PP Neue Montreal','DM Sans',sans-serif;
+  font-weight: 500;
+  font-size: clamp(46px, 11vw, 162px);
+  letter-spacing: -0.038em;
+  text-transform: uppercase;
+  white-space: nowrap;
+  display: block;
+}
+
+/* Animated dots bubble */
+.bubble {
+  width: clamp(40px, 6vw, 96px);
+  height: clamp(40px, 6vw, 96px);
+  border: 2px solid var(--ink);
+  border-radius: 50%;
+  display: flex; align-items: center; justify-content: center;
+  flex-shrink: 0;
+  position: relative; top: 2px;
+  transition: background 0.25s;
+}
+.bubble:hover { background: var(--ink); }
+.bubble:hover .b-dot { background: #fff; }
+
+.b-dots { display: flex; gap: clamp(3px, 0.5vw, 5px); align-items: center; }
+.b-dot {
+  display: block;
+  width: clamp(3px, 0.5vw, 5px);
+  height: clamp(3px, 0.5vw, 5px);
+  background: var(--ink);
+  border-radius: 50%;
+  animation: dbounce 1.5s ease-in-out infinite;
+}
+.b-dot:nth-child(2) { animation-delay: 0.18s; }
+.b-dot:nth-child(3) { animation-delay: 0.36s; }
+@keyframes dbounce {
+  0%,55%,100% { transform: translateY(0); }
+  28% { transform: translateY(-5px); }
+}
+
+/* ─── GIF SLOT ─── */
+.hl.l2 { overflow: visible; }
+
+#h-tobe { padding-right: 0.12em; }
+#h-shy  { padding-left:  0.12em; }
+
+.gif-slot {
+  width: 0;
+  overflow: hidden;
+  flex-shrink: 0;
+  display: flex;
+  align-items: center;
+  height: clamp(46px, 11vw, 162px);
+}
+
+.gif-inner {
+  width: clamp(50px, 12vw, 170px);
+  height: clamp(46px, 11vw, 162px);
+  border-radius: clamp(8px, 1.5vw, 16px);
+  background: #111;
+  display: flex; align-items: center; justify-content: center;
+  flex-shrink: 0;
+  overflow: hidden;
+}
+
+@media (max-width: 600px) {
+  .gif-inner {
+    width: clamp(36px, 10vw, 56px);
+    height: clamp(34px, 10vw, 52px);
+    border-radius: 8px;
+  }
+  .gif-slot {
+    height: clamp(40px, 12.5vw, 80px);
+  }
+}
+
+.shy-svg { width: 60%; height: 60%; }
+
+/* ─── CTA ─── */
+.hero-cta {
+  margin-top: clamp(36px, 5vw, 56px);
+  display: inline-flex;
+  align-items: center;
+  gap: 12px;
+  border: 1.5px solid var(--ink);
+  border-radius: 100px;
+  padding: clamp(13px, 2vw, 17px) clamp(24px, 4vw, 38px);
+  font-family: 'PP Neue Montreal','DM Sans',sans-serif;
+  font-weight: 500;
+  font-size: clamp(12px, 1.5vw, 14px);
+  letter-spacing: 0.05em;
+  cursor: none;
+  text-decoration: none;
+  color: var(--ink);
+  background: transparent;
+  position: relative;
+  overflow: hidden;
+  transition: color 0.35s;
+  z-index: 0;
+}
+.hero-cta .cf {
+  position: absolute; inset: 0;
+  background: var(--ink);
+  transform: translateY(102%);
+  transition: transform 0.38s cubic-bezier(0.16,1,0.3,1);
+  z-index: -1;
+}
+.hero-cta:hover .cf { transform: translateY(0); }
+.hero-cta:hover { color: #fff; }
+.hero-cta span { position: relative; }
+
+.scroll-hint {
+  position: absolute;
+  bottom: 32px; right: clamp(20px, 4vw, 44px);
+  display: flex; align-items: center; gap: 10px;
+  font-size: 10px; letter-spacing: 0.16em; text-transform: uppercase;
+  color: var(--mid); font-weight: 400;
+}
+.sh-line { width: 32px; height: 1px; background: var(--subtle); animation: sh 2.2s ease-in-out infinite; }
+@keyframes sh {
+  0%,100% { transform: scaleX(1); transform-origin: left; }
+  50% { transform: scaleX(0.2); transform-origin: left; }
+}
+
+/* ─── MARQUEE ─── */
+.mq-wrap {
+  width: 100%; overflow: hidden;
+  background: var(--ink);
+  padding: clamp(16px, 2vw, 22px) 0;
+}
+.mq-track {
+  display: flex; white-space: nowrap;
+  animation: mqrun 22s linear infinite;
+}
+.mq-track:hover { animation-play-state: paused; }
+@keyframes mqrun { from { transform: translateX(0); } to { transform: translateX(-50%); } }
+.mq-item {
+  display: inline-flex; align-items: center; gap: 18px;
+  padding: 0 22px;
+  font-size: clamp(10px, 1.3vw, 12px); font-weight: 400;
+  letter-spacing: 0.14em; text-transform: uppercase;
+  color: rgba(255,255,255,0.4);
+}
+.mq-star { color: rgba(255,255,255,0.18); font-size: 13px; }
+.mq-dot { width: 4px; height: 4px; border-radius: 50%; background: rgba(255,255,255,0.22); flex-shrink: 0; }
+
+/* ─── CONTACT ─── */
+.contact-wrap {
+  padding: clamp(60px, 9vw, 120px) clamp(20px, 5vw, 64px) clamp(80px, 10vw, 150px);
+  max-width: 1060px;
+  margin: 0 auto;
+}
+.c-eyebrow {
+  font-size: 10px; font-weight: 400;
+  letter-spacing: 0.22em; text-transform: uppercase;
+  color: var(--mid); margin-bottom: 18px;
+}
+.c-title {
+  font-family: 'PP Neue Montreal','DM Sans',sans-serif;
+  font-size: clamp(30px, 5vw, 64px);
+  font-weight: 500; letter-spacing: -0.03em; line-height: 1.08;
+  margin-bottom: clamp(44px, 6vw, 80px);
+}
+.c-title em { font-style: italic; font-weight: 300; color: var(--mid); }
+
+.form-row {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 0 clamp(24px, 4vw, 56px);
+}
+@media (max-width: 640px) {
+  .form-row { grid-template-columns: 1fr; }
+}
+
+.fg {
+  position: relative;
+  padding-top: 22px;
+  border-bottom: 1px solid var(--soft);
+  margin-bottom: clamp(24px, 3.5vw, 40px);
+  transition: border-color 0.3s;
+}
+.fg:focus-within { border-bottom-color: var(--ink); }
+.fg.full { grid-column: 1 / -1; }
+
+.fg label {
+  position: absolute; top: 0; left: 0;
+  font-size: 9.5px; font-weight: 400;
+  letter-spacing: 0.22em; text-transform: uppercase;
+  color: var(--mid); pointer-events: none;
+  transition: color 0.3s;
+}
+.fg:focus-within label { color: var(--ink); }
+
+.fg input, .fg textarea {
+  font-family: 'PP Neue Montreal','DM Sans',sans-serif;
+  font-weight: 500; font-size: clamp(14px, 2vw, 16px);
+  background: transparent; border: none;
+  width: 100%; padding: 10px 0 16px;
+  color: var(--ink); outline: none;
+  -webkit-appearance: none; appearance: none;
+}
+.fg input::placeholder, .fg textarea::placeholder {
+  color: rgba(14,14,14,0.2); font-weight: 400;
+}
+.fg textarea { resize: none; min-height: 90px; }
+
+.phone-inner { display: flex; width: 100%; }
+.phone-code {
+  font-family: 'PP Neue Montreal','DM Sans',sans-serif;
+  font-weight: 500; font-size: clamp(14px, 2vw, 16px);
+  background: transparent; border: none;
+  border-right: 1px solid var(--soft);
+  outline: none; padding: 10px 14px 16px 0;
+  width: 70px; color: var(--ink); -webkit-appearance: none;
+}
+.phone-code::placeholder { color: rgba(14,14,14,0.2); font-weight: 400; }
+.phone-num {
+  font-family: 'PP Neue Montreal','DM Sans',sans-serif;
+  font-weight: 500; font-size: clamp(14px, 2vw, 16px);
+  background: transparent; border: none; outline: none;
+  padding: 10px 0 16px 14px; flex: 1;
+  color: var(--ink); -webkit-appearance: none;
+}
+.phone-num::placeholder { color: rgba(14,14,14,0.2); font-weight: 400; }
+
+.fg-bar {
+  position: absolute; bottom: -1px; left: 0;
+  height: 1px; width: 0%;
+  background: var(--ink);
+  transition: width 0.45s cubic-bezier(0.16,1,0.3,1);
+}
+.fg:focus-within .fg-bar { width: 100%; }
+
+.form-foot {
+  display: flex; justify-content: space-between; align-items: center;
+  margin-top: clamp(28px, 4vw, 48px); flex-wrap: wrap; gap: 24px;
+}
+.form-note {
+  font-size: clamp(11px, 1.4vw, 13px); color: var(--mid);
+  line-height: 1.8; max-width: 340px; font-weight: 400;
+}
+
+/* ── form feedback message ── */
+#form-feedback {
+  margin-top: 16px;
+  font-size: 13px;
+  font-weight: 400;
+  letter-spacing: 0.02em;
+  min-height: 20px;
+  transition: opacity 0.3s;
+}
+#form-feedback.success { color: #2a9d5c; }
+#form-feedback.error   { color: #d9432a; }
+
+.send-btn {
+  display: inline-flex; align-items: center; gap: 14px;
+  background: var(--ink); color: #fff;
+  border: none; border-radius: 100px;
+  padding: clamp(14px, 2vw, 18px) clamp(26px, 3.5vw, 38px);
+  font-family: 'PP Neue Montreal','DM Sans',sans-serif;
+  font-weight: 500; font-size: clamp(12px, 1.4vw, 14px); letter-spacing: 0.05em;
+  cursor: none; overflow: hidden; position: relative;
+  transition: transform 0.3s cubic-bezier(0.16,1,0.3,1);
+}
+.send-btn:hover { transform: scale(1.03); }
+.send-btn .sf {
+  position: absolute; inset: 0; background: #2e2e2e;
+  transform: translateY(101%); transition: transform 0.38s cubic-bezier(0.16,1,0.3,1);
+}
+.send-btn:hover .sf { transform: translateY(0); }
+.send-btn .sl { position: relative; z-index: 1; display: flex; align-items: center; gap: 14px; }
+.send-btn .sa {
+  width: 30px; height: 30px; border-radius: 50%;
+  border: 1px solid rgba(255,255,255,0.3);
+  display: flex; align-items: center; justify-content: center; font-size: 13px;
+}
+.send-btn:disabled { opacity: 0.6; pointer-events: none; }
+
+/* ── RESPONSIVE TWEAKS ── */
+@media (max-width: 900px) {
+  .hl.l1 { gap: clamp(8px, 2vw, 16px); }
+  .bubble { top: 1px; }
+}
+
+@media (max-width: 600px) {
+  .scroll-hint { display: none; }
+  .hl h1 { font-size: clamp(40px, 12.5vw, 80px); }
+  .bubble {
+    width: clamp(34px, 8vw, 52px);
+    height: clamp(34px, 8vw, 52px);
+  }
+  .hero-cta { cursor: auto; }
+  .send-btn { cursor: auto; width: 100%; justify-content: center; }
+  .form-foot { flex-direction: column; align-items: flex-start; }
+  .form-note { max-width: 100%; }
+}
+
+.clip { overflow: hidden; display: inline-block; }
+</style>
+</head>
+<body>
+
+<div class="c-dot" id="cdot"></div>
+<div class="c-ring" id="cring"></div>
+
+<!-- ══ LOADER ══ -->
+<div id="loader">
+  <div id="ld-pct">Loading — <span id="pct-n">0</span>%</div>
+  <div id="ld-bar-bg"><div id="ld-bar"></div></div>
+  <div id="ld-word"></div>
+</div>
+
+<!-- ══ PAGE ══ -->
+<div id="page">
+  <!-- ===== NAVIGATION ===== -->
+  <nav class="ignitia-hero-section-nav-section" role="navigation" aria-label="Main navigation">
+    <div class="ignitia-hero-section-nav-logo">
+      <a href="#" class="ignitia-hero-section-nav-link"><img class="logo-img" src="WhatsApp Image 2026-03-14 at 4.36.33 PM-fotor-bg-remover-20260314163949.png" alt=""></a>
+    </div>
+    <div class="ignitia-hero-section-nav-toggler">
+      <p class="ignitia-hero-section-nav-ham" role="button" aria-label="Open menu" tabindex="0">Menu</p>
+    </div>
+  </nav>
+
+  <div class="ignitia-hero-section-nav-overlay" aria-hidden="true">
+    <canvas class="ignitia-hero-section-nav-canvas"></canvas>
+    <div class="ignitia-hero-section-nav-links">
+      <div class="ignitia-hero-section-nav-item"><a href="index.html" class="ignitia-hero-section-nav-item-link">Home</a></div>
+      <div class="ignitia-hero-section-nav-item"><a href="contact.html" class="ignitia-hero-section-nav-item-link">Contact</a></div>
+      <div class="ignitia-hero-section-nav-item"><a href="index.html#services" class="ignitia-hero-section-nav-item-link">Services</a></div>
+      <div class="ignitia-hero-section-nav-item"><a href="index.html#AABOUT" class="ignitia-hero-section-nav-item-link">About</a></div>
+      <div class="ignitia-hero-section-nav-item"><a href="index.html#works" class="ignitia-hero-section-nav-item-link">Works</a></div>
+      
+    </div>
+  </div>
+
+  <!-- HERO -->
+  <section class="hero">
+
+    <div class="say-hi-badge">
+      <span class="badge-txt">Say Hi</span>
+      <span class="wave-wrap">
+<svg class="wave-hand" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 108.05 122.88"><path d="M19.96 66.48a8.842 8.842 0 014.46-2.41l-1.7-1.7a8.902 8.902 0 01-2.6-6.31c0-2.28.86-4.57 2.6-6.31 1.34-1.34 3-2.16 4.75-2.47l-1.37-1.37a8.902 8.902 0 01-2.6-6.31c.01-2.27.88-4.56 2.61-6.3a8.902 8.902 0 016.31-2.6c2.28 0 4.57.86 6.31 2.6l1.39 1.39c.32-1.7 1.13-3.32 2.45-4.63a8.902 8.902 0 016.31-2.6c2.28 0 4.58.87 6.31 2.6l29.99 29.99c.59.44 1.16.92 1.7 1.46l1.76 1.76.01-.3c.07-2.11.07-4.23.06-5.03-.01-5.38 2.32-8.85 5.35-10.42a8.523 8.523 0 014.34-.95c1.48.07 2.95.52 4.29 1.34 3.16 1.94 5.55 5.98 5.21 11.98v.13l.13 27.88.01.01c0 .06 0 .13-.01.2-.08 3.98-.73 7.3-2.03 10.32-1.32 3.07-3.28 5.75-5.93 8.4l-8.98 8.98c-4.78 4.78-11.04 7.12-17.29 7.09-6.3-.05-12.58-2.5-17.37-7.29L44.6 103.78c-.41-.41-.8-.85-1.16-1.29-.18-.1-.35-.22-.5-.38L19.97 79.1a8.902 8.902 0 01-2.6-6.31c-.01-2.29.86-4.57 2.59-6.31zm11.69 42.68c1.29.38 2.03 1.74 1.65 3.03a2.443 2.443 0 01-3.03 1.65c-7.98-2.34-14.32-5.96-19.27-10.67C6.04 98.45 2.5 92.67.13 86.03c-.45-1.27.22-2.67 1.49-3.11 1.27-.45 2.67.22 3.11 1.49 2.11 5.93 5.25 11.06 9.63 15.23 4.4 4.18 10.08 7.41 17.29 9.52zm31.37-89.89c-1.22-.57-1.74-2.03-1.17-3.25s2.03-1.74 3.25-1.17c3.73 1.76 6.99 3.88 9.84 6.32 2.86 2.46 5.29 5.23 7.33 8.3.74 1.12.44 2.64-.69 3.38-1.12.74-2.64.44-3.38-.69-1.79-2.7-3.93-5.14-6.43-7.29-2.52-2.15-5.42-4.03-8.75-5.6zm3.92-14.49a2.443 2.443 0 01-1.65-3.03A2.443 2.443 0 0168.32.1c7.98 2.34 14.32 5.96 19.27 10.67 4.96 4.72 8.5 10.5 10.87 17.14.45 1.27-.22 2.67-1.49 3.11-1.27.45-2.67-.22-3.11-1.49-2.11-5.93-5.25-11.06-9.63-15.23-4.4-4.18-10.08-7.41-17.29-9.52zm23.01 64.94c-3.4 1.51-6.09 3.28-8.09 5.22-2.09 2.03-3.41 4.22-3.97 6.46-.55 2.17-.36 4.42.53 6.62.7 1.72 1.82 3.4 3.38 5l-2.89 2.82c-1.94-2-3.36-4.12-4.24-6.28-1.23-3.01-1.46-6.11-.7-9.14.74-2.96 2.43-5.8 5.06-8.37 1.97-1.91 4.45-3.66 7.46-5.18l-2.5-2.5c-.31-.31-.63-.59-.97-.86-.19-.07-.37-.17-.53-.31a11.01 11.01 0 00-7-1.66c-2.42.25-4.78 1.28-6.62 3.13l-.72.72-.05.05-.05.05-9.75 9.75-.08.08-.08.08-9.75 9.75c-.15.15-.32.28-.51.37l-.36.36a10.829 10.829 0 00-3.12 6.57c-.12 1.19-.05 2.38.2 3.55.5 1.78 1.46 3.47 2.87 4.88l11.83 11.83c4.02 4.02 9.28 6.07 14.52 6.1 5.2.03 10.4-1.93 14.38-5.91l8.98-8.98c2.32-2.32 4-4.6 5.09-7.14 1.09-2.51 1.63-5.35 1.69-8.79v-.15l-.13-27.85c-.01-.09-.01-.19 0-.29l2.03.12-2.02-.12c.26-4.33-1.27-7.14-3.31-8.38-.74-.46-1.55-.71-2.35-.74-.8-.04-1.58.12-2.29.49-1.79.93-3.16 3.17-3.16 6.82 0 .84 0 3.06-.06 5.16-.07 1.97-.2 3.94-.5 5.02-.08.38-.26.74-.55 1.03-.44.5-1.07.69-1.67.62zm-43.3 10.83l6.88-6.88-21.04-21.06c-.94-.94-2.2-1.42-3.44-1.42-1.25 0-2.5.47-3.44 1.42-.94.94-1.42 2.2-1.42 3.44 0 1.25.47 2.5 1.42 3.44l6.99 6.99 14.05 14.07zm9.92-9.92l6.88-6.88-27.59-27.59c-.94-.94-2.2-1.42-3.44-1.42-1.25 0-2.5.47-3.44 1.42-.94.94-1.42 2.2-1.42 3.44 0 1.25.47 2.5 1.42 3.44l27.59 27.59zm9.87-9.82c2.8-2.45 6.33-3.68 9.85-3.68.08 0 .16.01.24 0L52.31 32.92c-.94-.94-2.2-1.42-3.44-1.42-1.25 0-2.49.47-3.44 1.42a4.86 4.86 0 00-1.42 3.44c0 1.25.47 2.5 1.42 3.44l21.01 21.01zM40.16 93.56c0-.11-.01-.22-.01-.32-.04-3.5 1.16-7 3.65-9.79L29.71 69.36a4.86 4.86 0 00-3.44-1.42c-1.25 0-2.5.47-3.44 1.42-.95.95-1.42 2.2-1.42 3.44 0 1.25.47 2.49 1.42 3.44l17.33 17.32z" fill-rule="evenodd" clip-rule="evenodd"/></svg>
+      </span>
+    </div>
+
+    <!-- Headline -->
+    <div class="headline">
+      <div class="hl l1">
+        <div class="clip"><h1 id="h-no">NO NEED</h1></div>
+        <div class="bubble">
+          <div class="b-dots">
+            <span class="b-dot"></span>
+            <span class="b-dot"></span>
+            <span class="b-dot"></span>
+          </div>
+        </div>
+      </div>
+
+      <div class="hl l2">
+        <div class="clip"><h1 id="h-tobe">TO BE</h1></div>
+        <div class="gif-slot">
+          <div class="gif-inner">
+            <img
+              src="https://www.gifcen.com/wp-content/uploads/2022/02/hello-gif-9.gif"
+              alt="Hello"
+              style="width:100%;height:100%;object-fit:cover;display:block;"
+            >
+          </div>
+        </div>
+        <div class="clip"><h1 id="h-shy">SHY.</h1></div>
+      </div>
+    </div>
+
+    <!-- CTA → WhatsApp -->
+    <a
+      class="hero-cta"
+      href="https://wa.me/919999999999?text=Hii%20I%20am%20interested%20to%20work%20with%20Ignitia%20Digital."
+      target="_blank"
+      rel="noopener"
+    >
+      <div class="cf"></div>
+      <span>Start a conversation</span>
+      <span>↓</span>
+    </a>
+
+    <div class="scroll-hint">
+      <div class="sh-line"></div>
+      Scroll
+    </div>
+  </section>
+
+  <!-- MARQUEE -->
+  <div class="mq-wrap">
+    <div class="mq-track">
+      <div class="mq-item"><span class="mq-star">✦</span> Let's Work Together</div>
+      <div class="mq-item"><span class="mq-dot"></span> Video Production</div>
+      <div class="mq-item"><span class="mq-star">✦</span> Creative Direction</div>
+      <div class="mq-item"><span class="mq-dot"></span> Motion Design</div>
+      <div class="mq-item"><span class="mq-star">✦</span> Brand Strategy</div>
+      <div class="mq-item"><span class="mq-dot"></span> Ai Automation</div>
+      <div class="mq-item"><span class="mq-star">✦</span> No Need To Be Shy</div>
+      <div class="mq-item"><span class="mq-dot"></span> Ignitia Digital</div>
+      <div class="mq-item"><span class="mq-star">✦</span> Let's Work Together</div>
+      <div class="mq-item"><span class="mq-dot"></span> Video Production</div>
+      <div class="mq-item"><span class="mq-star">✦</span> Creative Direction</div>
+      <div class="mq-item"><span class="mq-dot"></span> Motion Design</div>
+      <div class="mq-item"><span class="mq-star">✦</span> Brand Strategy</div>
+      <div class="mq-item"><span class="mq-dot"></span> Ai Automation</div>
+      <div class="mq-item"><span class="mq-star">✦</span> No Need To Be Shy</div>
+      <div class="mq-item"><span class="mq-dot"></span> Ignitia Digital</div>
+    </div>
+  </div>
+
+  <!-- CONTACT FORM -->
+  <section class="contact-wrap" id="contact">
+    <div class="c-eyebrow">Contact</div>
+    <h2 class="c-title">Tell us about<br><em>your project.</em></h2>
+
+    <div class="visme_d" data-title="Simple Animated Contact Form" data-url="rzn7ege6-untitled-project" data-domain="forms" data-full-page="false" data-min-height="500px" data-form-id="186802"></div>
+    <script src="https://static-bundles.visme.co/forms/vismeforms-embed.js"></script>
+  </section>
+
+</div><!-- /page -->
+
+<!-- ===== FOOTER ===== -->
+  <footer class="footer">
+    <div class="footer-rule"></div>
+
+    <!-- ZONE 1: CTA -->
+    <div class="zone-cta">
+      <div class="cta-headline fi">
+        <h2>Ready to ignite<br /><em>your next project?</em></h2>
+      </div>
+      <div class="cta-right fi">
+        <div class="badge">
+          <span class="badge-dot" aria-hidden="true"></span>
+          Available for projects · Siliguri, India
+        </div>
+        <a class="email-btn" href="mailto:ignitia.digital@gmail.com" aria-label="Email Ignitia Digital">
+          <span class="email-btn-text">ignitia.digital@gmail.com</span>
+          <span class="email-btn-icon" aria-hidden="true">↗</span>
+        </a>
+      </div>
+    </div>
+
+    <!-- ZONE 2: LINKS -->
+    <div class="zone-links">
+      <div class="col fi">
+        <div class="col-head">Services</div>
+        <a class="nav-link" href="contact.html">App Development <span class="nav-link-arr" aria-hidden="true">↗</span></a>
+        <a class="nav-link" href="contact.html">Software Development <span class="nav-link-arr" aria-hidden="true">↗</span></a>
+        <a class="nav-link" href="contact.html">AI Automation <span class="nav-link-arr" aria-hidden="true">↗</span></a>
+        <a class="nav-link" href="contact.html">Marketing <span class="nav-link-arr" aria-hidden="true">↗</span></a>
+      </div>
+
+      <div class="col fi">
+        <div class="col-head">Social</div>
+        <a class="nav-link" href="https://www.instagram.com/ignitia_digital?igsh=a245Mmg1enh2eTNm">Instagram <span class="nav-link-arr" aria-hidden="true">↗</span></a>
+        <a class="nav-link" href="https://www.linkedin.com/company/ignitia_digital/">LinkedIn <span class="nav-link-arr" aria-hidden="true">↗</span></a>
+        <a class="nav-link" href="https://www.facebook.com/profile.php?id=61582486065123">Facebook <span class="nav-link-arr" aria-hidden="true">↗</span></a>
+      </div>
+
+      <div class="col fi">
+        <div class="col-head">Company</div>
+        <a class="nav-link" href="index.html#AABOUT">About <span class="nav-link-arr" aria-hidden="true">↗</span></a>
+        <a class="nav-link" href="index.html#works">Works <span class="nav-link-arr" aria-hidden="true">↗</span></a>
+        <a class="nav-link" href="index.html#services">Services <span class="nav-link-arr" aria-hidden="true">↗</span></a>
+        <a class="nav-link" href="contact.html">Contact <span class="nav-link-arr" aria-hidden="true">↗</span></a>
+      </div>
+
+      <div class="col fi">
+        <div class="col-head">Contact</div>
+        <address class="contact-block">
+          <div class="contact-row">
+            <span class="contact-row-label">Location</span>
+            <span class="contact-row-val">Siliguri, West Bengal<br />India — 734 001</span>
+          </div>
+          <div class="contact-row">
+            <span class="contact-row-label">Phone</span>
+            <a class="contact-row-val" href="tel:+919002733561">+91 9002733561</a>
+          </div>
+          <div class="contact-row">
+            <span class="contact-row-label">Email</span>
+            <a class="contact-row-val" href="mailto:ignitia.digital@gmail.com">ignitia.digital@gmail.com</a>
+          </div>
+        </address>
+      </div>
+    </div>
+
+    <!-- FLAME CANVAS + GHOST TEXT + BOTTOM BAR -->
+    <div class="footer-base">
+      <svg id="flame-svg" xmlns="http://www.w3.org/2000/svg" aria-hidden="true" focusable="false">
+        <defs>
+          <filter id="flame-metaball" color-interpolation-filters="sRGB">
+            <feGaussianBlur in="SourceGraphic" stdDeviation="7" result="blur"/>
+            <feColorMatrix in="blur" mode="matrix"
+              values="1 0 0 0 0
+                      1 0 0 0 0
+                      1 0 0 0 0
+                      0 0 0 28 -8"/>
+          </filter>
+        </defs>
+      </svg>
+      <canvas id="flame-canvas" aria-hidden="true"></canvas>
+      <div class="bg-text fi" aria-hidden="true">IGNITIA</div>
+      <div class="zone-bottom fi">
+        <p class="copy">© 2026 Ignitia Digital. All rights reserved.</p>
+        <nav class="legal" aria-label="Legal links">
+          <a href="https://docs.google.com/document/d/15PcEl1sGXOMSr6FPHVmlJAdbzJDy7dVY3iOevQLFAvc/edit?usp=sharing">Privacy Policy</a>
+          <a href="https://docs.google.com/document/d/1GNr1wu-P_mAf9k5UukgTuaNtKXuFisl41yHMldFwKdU/edit?usp=sharing">Terms of Use</a>
+        </nav>
+      </div>
+    </div>
+  </footer>
+
+<script src="https://cdn.jsdelivr.net/npm/gsap@3.14.1/dist/gsap.min.js" defer></script>
+<script src="https://cdn.jsdelivr.net/npm/gsap@3.14.1/dist/ScrollTrigger.min.js" defer></script>
+<script>
+/* ─── CURSOR (desktop only) ─── */
+const cdot  = document.getElementById('cdot');
+const cring = document.getElementById('cring');
+let mx = 0, my = 0, rx = 0, ry = 0;
+const hasHover = window.matchMedia('(hover: hover)').matches;
+if (hasHover) {
+  document.addEventListener('mousemove', e => { mx = e.clientX; my = e.clientY; });
+  (function tick() {
+    rx += (mx - rx) * 0.11; ry += (my - ry) * 0.11;
+    cdot.style.left  = mx + 'px'; cdot.style.top  = my + 'px';
+    cring.style.left = rx + 'px'; cring.style.top = ry + 'px';
+    requestAnimationFrame(tick);
+  })();
+  document.querySelectorAll('a,button,input,textarea,.say-hi-badge').forEach(el => {
+    el.addEventListener('mouseenter', () => { cring.style.width = '58px'; cring.style.height = '58px'; });
+    el.addEventListener('mouseleave', () => { cring.style.width = '36px'; cring.style.height = '36px'; });
+  });
+}
+
+/* ─── BUILD LOADER CHARS ─── */
+const ldWord   = document.getElementById('ld-word');
+const pctEl    = document.getElementById('pct-n');
+const barEl    = document.getElementById('ld-bar');
+const loaderEl = document.getElementById('loader');
+const pageEl   = document.getElementById('page');
+
+'SAY HELLO'.split('').forEach(c => {
+  const s = document.createElement('span');
+  if (c === ' ') {
+    s.className = 'ld-ch space';
+    s.innerHTML = '&nbsp;';
+  } else {
+    s.className = 'ld-ch';
+    s.textContent = c;
+  }
+  ldWord.appendChild(s);
+});
+const ldChars = ldWord.querySelectorAll('.ld-ch');
+
+/* ─── PROGRESS BAR ─── */
+let prog = 0;
+const iv = setInterval(() => {
+  prog += Math.random() * 5 + 1.5;
+  if (prog >= 100) { prog = 100; clearInterval(iv); }
+  pctEl.textContent = Math.floor(prog);
+  barEl.style.width  = prog + '%';
+}, 55);
+
+/* ─── LOADER ENTRANCE ─── */
+gsap.to(ldChars, {
+  y: 0, opacity: 1,
+  duration: 0.85,
+  stagger: 0.065,
+  ease: 'power3.out',
+  delay: 0.25
+});
+
+/* ─── LOADER EXIT after 2.8s ─── */
+gsap.set(loaderEl, { clipPath: 'inset(0 0 0% 0)' });
+
+setTimeout(() => {
+  gsap.timeline({
+    onComplete: () => { loaderEl.style.display = 'none'; revealPage(); }
+  })
+  .to(ldChars, {
+    y: '-115%', opacity: 0,
+    duration: 0.6, stagger: 0.04,
+    ease: 'power3.in'
+  })
+  .to('#ld-pct', { opacity: 0, duration: 0.25 }, '<')
+  .to(loaderEl, {
+    clipPath: 'inset(0 0 100% 0)',
+    duration: 0.95,
+    ease: 'power4.inOut'
+  }, '+=0.08');
+}, 2800);
+
+/* ─── PAGE REVEAL ─── */
+function revealPage() {
+  gsap.set(pageEl, { opacity: 1 });
+
+  function splitH(id) {
+    const el = document.getElementById(id);
+    const t  = el.textContent;
+    el.innerHTML = t.split('').map(c =>
+      `<span style="display:inline-block">${c === ' ' ? '\u00a0' : c}</span>`
+    ).join('');
+    return [...el.querySelectorAll('span')];
+  }
+
+  const cNo   = splitH('h-no');
+  const cTobe = splitH('h-tobe');
+  const cShy  = splitH('h-shy');
+
+  gsap.set([...cNo, ...cTobe, ...cShy], { y: '110%' });
+  gsap.set(['.say-hi-badge', '.hero-cta', '.scroll-hint'], { opacity: 0, y: 16 });
+  gsap.set('.bubble', { scale: 0, opacity: 0 });
+
+  gsap.timeline({ defaults: { ease: 'power4.out' } })
+    .to('.say-hi-badge', { opacity: 1, y: 0, duration: 0.5 })
+    .to(cNo,   { y: '0%', duration: 0.85, stagger: 0.022 }, '-=0.2')
+    .to('.bubble', { scale: 1, opacity: 1, duration: 0.5, ease: 'back.out(2)' }, '-=0.5')
+    .to(cTobe, { y: '0%', duration: 0.85, stagger: 0.03  }, '-=0.6')
+    .to(cShy,  { y: '0%', duration: 0.85, stagger: 0.03  }, '-=0.7')
+    .to('.hero-cta',    { opacity: 1, y: 0, duration: 0.5 }, '-=0.3')
+    .to('.scroll-hint', { opacity: 1, y: 0, duration: 0.4 }, '-=0.2');
+}
+
+/* ─── GIF SLOT — hover on desktop, tap-toggle on mobile ─── */
+(function () {
+  const line2  = document.querySelector('.hl.l2');
+  const slot   = document.querySelector('.gif-slot');
+  const inner  = document.querySelector('.gif-inner');
+
+  function getTargetW() {
+    return inner.getBoundingClientRect().width || 80;
+  }
+
+  let isOpen = false;
+  let tween  = null;
+
+  function openSlot() {
+    if (isOpen) return;
+    isOpen = true;
+    if (tween) tween.kill();
+    tween = gsap.to(slot, { width: getTargetW(), duration: 0.75, ease: 'expo.out' });
+  }
+
+  function closeSlot() {
+    if (!isOpen) return;
+    isOpen = false;
+    if (tween) tween.kill();
+    tween = gsap.to(slot, { width: 0, duration: 0.6, ease: 'expo.inOut' });
+  }
+
+  const isTouch = !window.matchMedia('(hover: hover)').matches;
+
+  if (isTouch) {
+    line2.addEventListener('click', () => {
+      isOpen ? closeSlot() : openSlot();
+    });
+    line2.addEventListener('click', () => {
+      if (isOpen) setTimeout(() => closeSlot(), 2500);
+    });
+  } else {
+    line2.addEventListener('mouseenter', openSlot);
+    line2.addEventListener('mouseleave', closeSlot);
+  }
+})();
+
+
+</script>
+<script type="module" src="script.js"></script>
+<script type="module" src="footer.js"></script>
+</body>
+</html>
